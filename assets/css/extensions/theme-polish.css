@@ -1,0 +1,167 @@
+/* ============================================================
+   Theme Polish — تحسينات بصرية إضافية غير غازية
+   ============================================================
+   - رؤوس صفحات أكثر فخامة (هالات / تدرّجات خفيفة)
+   - تحسينات Hover للصفوف
+   - Skeleton loaders جاهزة
+   - Tooltips خفيفة
+   - متوافق كلياً مع الوضع الليلي / النهاري
+   ============================================================ */
+
+/* ---------- Smooth focus ring for all interactive elements ---------- */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Card hover lift ---------- */
+.ymd-card-hover {
+  transition: transform .25s cubic-bezier(.4,0,.2,1),
+              box-shadow .25s cubic-bezier(.4,0,.2,1);
+}
+.ymd-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px -16px rgba(14, 165, 233, 0.35);
+}
+
+/* ---------- Page header polish (additive — no break) ---------- */
+.ymd-page-header {
+  position: relative;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid rgba(14, 165, 233, 0.16);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.ymd-page-header::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -10%;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(20px);
+}
+.dark .ymd-page-header {
+  background: linear-gradient(135deg, #0c4a6e 0%, #075985 100%);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+/* ---------- Sticky table header ---------- */
+.ymd-sticky-thead thead th {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 2;
+}
+
+/* ---------- Skeleton loaders ---------- */
+.ymd-skeleton {
+  position: relative;
+  background: linear-gradient(90deg,
+    rgba(148, 163, 184, 0.15) 0%,
+    rgba(148, 163, 184, 0.30) 50%,
+    rgba(148, 163, 184, 0.15) 100%);
+  background-size: 400% 100%;
+  animation: ymd-shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+.dark .ymd-skeleton {
+  background: linear-gradient(90deg,
+    rgba(51, 65, 85, 0.55) 0%,
+    rgba(71, 85, 105, 0.7) 50%,
+    rgba(51, 65, 85, 0.55) 100%);
+  background-size: 400% 100%;
+}
+@keyframes ymd-shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ---------- Tooltip ---------- */
+[data-ymd-tooltip] {
+  position: relative;
+}
+[data-ymd-tooltip]:hover::after {
+  content: attr(data-ymd-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  pointer-events: none;
+  animation: ymd-tip-in .15s ease-out;
+}
+@keyframes ymd-tip-in {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- Micro animations ---------- */
+.ymd-fade-in     { animation: ymd-fade-in     .4s ease-out; }
+.ymd-slide-up    { animation: ymd-slide-up    .4s ease-out; }
+.ymd-scale-in    { animation: ymd-scale-in    .3s cubic-bezier(.4,0,.2,1); }
+@keyframes ymd-fade-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ymd-slide-up  { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ymd-scale-in  { from { opacity: 0; transform: scale(.94); }      to { opacity: 1; transform: scale(1); } }
+
+/* ---------- Dark-mode small fixes for cards on existing pages ---------- */
+.dark .ymd-card-hover { background-color: #1e293b; border-color: #334155 !important; }
+
+/* ---------- Empty state ---------- */
+.ymd-empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: #64748b;
+}
+.ymd-empty .icon {
+  width: 72px; height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  display: flex; align-items: center; justify-content: center;
+  color: #0284c7; font-size: 28px;
+}
+.dark .ymd-empty { color: #94a3b8; }
+.dark .ymd-empty .icon { background: linear-gradient(135deg, #0c4a6e, #075985); color: #7dd3fc; }
+
+/* ---------- Subtle scrollbar styling (global, non-destructive) ---------- */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.75);
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.7);
+}
+
+/* ---------- Improve dark mode for any text-decoration links ---------- */
+.dark a:not(.btn):not([class*="bg-"]):not([class*="hover\\:"]) {
+  color: inherit;
+}
+
+/* ---------- Print: hide chrome ---------- */
+@media print {
+  .dev-footer, .ai-fab, .ai-panel,
+  #toast-container, #exportModal,
+  header, footer { display: none !important; }
+}

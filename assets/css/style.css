@@ -1,0 +1,329 @@
+/* ===========================================================
+   الدليل الطبي اليمني - الأنماط المخصصة + الوضع الداكن
+   =========================================================== */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Cairo', 'Tajawal', sans-serif; }
+
+/* شريط التمرير */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+.dark ::-webkit-scrollbar-track { background: #1e293b; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* ============== الوضع الداكن - تجاوزات شاملة ============== */
+.dark body { background: #0f172a; color: #e2e8f0; }
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-gray-50 { background-color: #0f172a !important; }
+.dark .bg-gray-100 { background-color: #1e293b !important; }
+.dark .bg-gray-200 { background-color: #334155 !important; }
+.dark .text-gray-800 { color: #f1f5f9 !important; }
+.dark .text-gray-700 { color: #e2e8f0 !important; }
+.dark .text-gray-600 { color: #cbd5e1 !important; }
+.dark .text-gray-500 { color: #94a3b8 !important; }
+.dark .text-gray-400 { color: #64748b !important; }
+.dark .border, .dark .border-t, .dark .border-b, .dark .border-gray-100, .dark .border-gray-200 {
+  border-color: #334155 !important;
+}
+.dark .shadow, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl {
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5), 0 8px 10px -6px rgba(0,0,0,0.3) !important;
+}
+.dark input, .dark select, .dark textarea {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+.dark .bg-medical-50 { background-color: rgba(37,117,235,0.15) !important; }
+.dark .bg-health-50  { background-color: rgba(34,197,94,0.15) !important; }
+.dark .bg-yellow-50  { background-color: rgba(234,179,8,0.15) !important; }
+.dark .bg-red-50     { background-color: rgba(220,38,38,0.15) !important; }
+.dark .bg-purple-50, .dark .bg-pink-50 { background-color: rgba(168,85,247,0.15) !important; }
+.dark .divide-gray-100 > * + * { border-color: #334155 !important; }
+
+/* بطاقات */
+.hospital-card, .doctor-card, .specialty-card, .article-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hospital-card:hover, .doctor-card:hover, .article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+.dark .hospital-card:hover, .dark .doctor-card:hover, .dark .article-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+.specialty-card:hover { transform: translateY(-3px) scale(1.02); }
+
+/* أنواع المنشآت */
+.type-badge, .badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  display: inline-block;
+}
+.type-hospital_gov, .badge-gov { background:#dbeafe; color:#1e40af; }
+.type-hospital_private, .badge-private { background:#dcfce7; color:#166534; }
+.type-medical_center, .badge-center { background:#fef3c7; color:#92400e; }
+.type-clinic, .badge-clinic { background:#e0e7ff; color:#3730a3; }
+.type-lab, .badge-lab { background:#f3e8ff; color:#6b21a8; }
+.type-radiology { background:#fce7f3; color:#9f1239; }
+.type-pharmacy, .badge-pharmacy { background:#d1fae5; color:#065f46; }
+.type-dental { background:#cffafe; color:#0e7490; }
+.type-physio { background:#fed7aa; color:#9a3412; }
+.type-emergency, .badge-emergency { background:#fee2e2; color:#991b1b; }
+
+.dark .type-hospital_gov, .dark .badge-gov { background:rgba(59,130,246,0.2); color:#93c5fd; }
+.dark .type-hospital_private, .dark .badge-private { background:rgba(34,197,94,0.2); color:#86efac; }
+.dark .type-medical_center, .dark .badge-center { background:rgba(245,158,11,0.2); color:#fcd34d; }
+.dark .type-clinic, .dark .badge-clinic { background:rgba(99,102,241,0.2); color:#a5b4fc; }
+.dark .type-lab, .dark .badge-lab { background:rgba(168,85,247,0.2); color:#d8b4fe; }
+.dark .type-pharmacy, .dark .badge-pharmacy { background:rgba(16,185,129,0.2); color:#6ee7b7; }
+.dark .type-emergency, .dark .badge-emergency { background:rgba(220,38,38,0.2); color:#fca5a5; }
+
+/* النجوم */
+.stars { color: #fbbf24; }
+.stars .empty { color: #e5e7eb; }
+.dark .stars .empty { color: #475569; }
+
+/* الزر الأساسي */
+.btn-primary {
+  background: linear-gradient(135deg, #2575eb 0%, #1d5fd8 100%);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 117, 235, 0.3);
+}
+
+/* تنبيهات Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 99999;
+  min-width: 280px;
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.toast.success { background: linear-gradient(to right, #10b981, #0ea5e9); color: #ffffff !important; border: none; }
+.toast.error   { background: linear-gradient(to right, #ef4444, #f43f5e); color: #ffffff !important; border: none; }
+.toast.info    { background: linear-gradient(to right, #3b82f6, #6366f1); color: #ffffff !important; border: none; }
+.toast.warning { background: linear-gradient(to right, #f59e0b, #ea580c); color: #ffffff !important; border: none; }
+
+.dark .toast.success { background: linear-gradient(to right, #059669, #0284c7); color: #ffffff !important; border: none; }
+.dark .toast.error   { background: linear-gradient(to right, #dc2626, #e11d48); color: #ffffff !important; border: none; }
+.dark .toast.info    { background: linear-gradient(to right, #2563eb, #4f46e5); color: #ffffff !important; border: none; }
+.dark .toast.warning { background: linear-gradient(to right, #d97706, #c2410c); color: #ffffff !important; border: none; }
+
+/* رسوم متحركة */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease-out; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.pulse-ring { animation: pulse-ring 2s infinite; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in { animation: slideInRight 0.5s ease-out; }
+
+/* spinner */
+.spinner {
+  display: inline-block;
+  width: 1.5rem; height: 1.5rem;
+  border: 3px solid rgba(0,0,0,0.1);
+  border-top-color: #2575eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.dark .spinner { border-color: rgba(255,255,255,0.1); border-top-color: #60b3fa; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* line clamp */
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* الترقيم */
+.pagination button {
+  min-width: 40px; height: 40px; border-radius: 8px;
+  font-weight: 600; background: white; color: #475569;
+  border: 1px solid #e2e8f0; margin: 0 2px;
+  transition: all 0.2s; cursor: pointer;
+}
+.dark .pagination button { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+.pagination button:hover:not(:disabled) {
+  background: #2575eb; color: white; border-color: #2575eb;
+}
+.pagination button.active { background: #2575eb; color: white; border-color: #2575eb; }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* تنسيق تفاصيل العنصر */
+.detail-section {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 1.5rem;
+}
+.dark .detail-section { background: #1e293b; }
+
+/* البطاقة المميزة */
+.featured-badge {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  color: #78350f;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+/* زر التبديل (Theme toggle) */
+.theme-toggle-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.theme-toggle-btn:hover { background: rgba(255,255,255,0.3); transform: rotate(20deg); }
+.dark .theme-toggle-btn { background: rgba(250,204,21,0.2); }
+
+/* أزرار لوحة الإدارة الجانبية */
+.admin-sidebar-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1rem; border-radius: 0.5rem;
+  color: #cbd5e1; cursor: pointer;
+  transition: all 0.2s;
+}
+.admin-sidebar-link:hover { background: rgba(255,255,255,0.05); color: white; }
+.admin-sidebar-link.active {
+  background: linear-gradient(135deg, #2575eb 0%, #1d5fd8 100%);
+  color: white;
+}
+.bg-medical-dark { background: #1e293b; }
+.text-medical-dark { color: #1e4faf; }
+.dark .text-medical-dark { color: #93cefd; }
+.text-medical-primary { color: #2575eb; }
+.bg-medical-primary { background: #2575eb; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9998; padding: 1rem;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background: white;
+  border-radius: 1rem;
+  max-width: 500px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  padding: 1.5rem;
+  animation: fadeIn 0.3s ease-out;
+}
+.dark .modal-content { background: #1e293b; }
+
+/* RTL fixes */
+[dir="rtl"] .ltr\:ml-2 { margin-left: 0.5rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1.text-4xl { font-size: 1.875rem; }
+  h2.text-3xl { font-size: 1.5rem; }
+}
+
+/* تحسينات الطباعة */
+@media print {
+  .no-print, header, footer, nav, .toast, .modal-overlay { display: none !important; }
+  body { background: white !important; color: black !important; }
+}
+
+/* خط واحد للنص */
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* prose للمقالات */
+.prose-medical h2 { color: #1d5fd8; font-weight: 700; margin: 1.5rem 0 1rem; }
+.prose-medical p { line-height: 1.9; margin-bottom: 1rem; }
+.dark .prose-medical h2 { color: #60b3fa; }
+
+/* تحسين تباين المقالات */
+.prose {
+  color: #1a1a1a !important; /* أسود صريح للمقالات */
+  line-height: 1.8;
+}
+.dark .prose {
+  color: #f1f5f9 !important;
+}
+.prose p, .prose li {
+  margin-bottom: 1.25rem;
+}
+
+
+/* --- Verification Badge Styles (Fixed) --- */
+.badge-v-platinum { color: #0099ff !important; filter: drop-shadow(0 0 5px #0099ff) !important; }
+.badge-v-gold     { color: #ffcc00 !important; filter: drop-shadow(0 0 5px #ffcc00) !important; }
+.badge-v-silver   { color: #00ff88 !important; filter: drop-shadow(0 0 5px #00ff88) !important; }
+
+.bg-v-platinum { background: #0099ff !important; box-shadow: 0 0 10px rgba(0,153,255,0.5) !important; color: white !important; }
+.bg-v-gold     { background: #ffcc00 !important; box-shadow: 0 0 10px rgba(255,204,0,0.5) !important; color: white !important; }
+.bg-v-silver   { background: #00ff88 !important; box-shadow: 0 0 10px rgba(0,255,136,0.5) !important; color: white !important; }
+
+/* --- Enhanced Pulse Animation --- */
+.pulse-badge { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.pulse-badge::after { 
+    content: ''; 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 50%; 
+    background: currentColor; 
+    opacity: 0; 
+    animation: badge-pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; 
+    z-index: 0; 
+}
+@keyframes badge-pulse-ring { 
+    0% { transform: scale(1); opacity: 0.6; } 
+    100% { transform: scale(2.8); opacity: 0; } 
+}
+.v-badge-premium i { position: relative; z-index: 1; }

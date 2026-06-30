@@ -1,0 +1,722 @@
+/* Public UX polish: navigation, cards, contrast, medical actions */
+:root {
+  --ymd-bg: #f7fafc;
+  --ymd-surface: #ffffff;
+  --ymd-border: #dbe5ef;
+  --ymd-text: #172033;
+  --ymd-muted: #506176;
+  --ymd-primary: #0369a1;
+  --ymd-primary-strong: #075985;
+  --ymd-accent: #0f766e;
+  --ymd-danger: #b91c1c;
+  --ymd-ring: rgba(3, 105, 161, 0.22);
+  --ymd-shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+}
+
+.dark {
+  --ymd-bg: #0b1220;
+  --ymd-surface: #111c2e;
+  --ymd-border: #26364d;
+  --ymd-text: #f5f8fb;
+  --ymd-muted: #c4d0df;
+  --ymd-primary: #38bdf8;
+  --ymd-primary-strong: #7dd3fc;
+  --ymd-accent: #5eead4;
+  --ymd-ring: rgba(56, 189, 248, 0.26);
+  --ymd-shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+}
+
+body {
+  background: var(--ymd-bg);
+  color: var(--ymd-text);
+}
+
+header.sticky {
+  background: color-mix(in srgb, var(--ymd-surface) 92%, transparent) !important;
+  border-bottom: 1px solid var(--ymd-border);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.ymd-brand {
+  flex: 0 0 auto;
+}
+
+.ymd-brand div div:first-child,
+.ymd-side-menu__header div div:first-child {
+  color: var(--ymd-text) !important;
+}
+
+.ymd-brand div div:last-child,
+.ymd-side-menu__header div div:last-child {
+  color: var(--ymd-muted) !important;
+}
+
+.ymd-main-nav {
+  flex: 0 1 auto;
+  flex-wrap: nowrap !important;
+  gap: .15rem !important;
+  overflow: visible;
+  max-width: min(68vw, 940px);
+  padding-block: .25rem;
+}
+
+.ymd-main-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  padding-inline: .58rem !important;
+  font-size: .86rem;
+}
+
+.ymd-main-nav a i {
+  width: 1.1rem;
+  text-align: center;
+  color: currentColor;
+  opacity: .88;
+}
+
+.ymd-main-nav a:hover,
+.ymd-main-nav .bg-medical-50 {
+  background: rgba(3, 105, 161, .08) !important;
+  border-color: rgba(3, 105, 161, .16);
+}
+
+.ymd-menu-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .6rem .8rem;
+  border-radius: 14px;
+  border: 1px solid var(--ymd-border);
+  background: rgba(3, 105, 161, .06);
+}
+
+.ymd-menu-button:hover {
+  background: rgba(3, 105, 161, .1);
+  color: var(--ymd-primary);
+}
+
+.ymd-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(15, 23, 42, .42);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.ymd-side-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 60;
+  width: min(86vw, 360px);
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  background: var(--ymd-surface);
+  border-left: 1px solid var(--ymd-border);
+  box-shadow: -24px 0 60px rgba(15, 23, 42, .2);
+  transform-origin: right center;
+  /* Prefer modern scrollbar controls when available; fallback to WebKit rules below */
+}
+
+@supports (scrollbar-width: thin) {
+  .ymd-side-menu {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(3, 105, 161, .42) transparent;
+  }
+  /* WebKit fallback kept for Safari/older Chromium */
+  /* WebKit scrollbar fallback for browsers that don't support scrollbar-color/width */
+}
+
+.ymd-side-menu::-webkit-scrollbar {
+  width: 10px;
+}
+.ymd-side-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ymd-side-menu::-webkit-scrollbar-thumb {
+  background-color: rgba(3, 105, 161, .42);
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+.ymd-top-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+.ymd-top-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .9rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: .8rem;
+  font-weight: 800;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.ymd-top-shortcut--order {
+  color: #d9f99d;
+  border-color: rgba(16, 185, 129, .3);
+  background: rgba(16, 185, 129, .13);
+}
+
+.ymd-top-shortcut--consult {
+  color: #bfdbfe;
+  border-color: rgba(59, 130, 246, .3);
+  background: rgba(59, 130, 246, .13);
+}
+
+.ymd-top-shortcut--support {
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, .25);
+  background: rgba(255, 255, 255, .1);
+}
+
+#new-consultation-modal,
+#new-pharmacy-order-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 200000 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(15, 23, 42, .72) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  overflow-y: auto !important;
+  padding: 1.5rem !important;
+}
+
+#new-consultation-modal.flex,
+#new-pharmacy-order-modal.flex {
+  display: flex !important;
+}
+
+#newConsultationModalContent,
+#newPharmacyOrderModalContent {
+  max-height: calc(100vh - 3rem) !important;
+  width: min(100%, 980px) !important;
+  background-color: #ffffff !important;
+  color: var(--ymd-text) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 60px rgba(2,6,23,0.45) !important;
+  padding: 0 !important;
+}
+
+#newConsultationModalContent .overflow-y-auto,
+#newPharmacyOrderModalContent .overflow-y-auto {
+  max-height: calc(100vh - 18rem);
+}
+
+/* Consultation modal: stronger labels and remove side panel gray background */
+#newConsultationModalContent .space-y-4.rounded-3xl {
+  background: transparent !important;
+  border-color: var(--ymd-border) !important;
+}
+
+#newConsultationModalContent label,
+#newConsultationModalContent .block.text-xs,
+#newConsultationModalContent .font-black,
+#newConsultationModalContent .text-xs {
+  color: var(--ymd-text) !important;
+  opacity: 1 !important;
+}
+
+/* Make input labels and placeholders more legible inside modal */
+#newConsultationModalContent input,
+#newConsultationModalContent select,
+#newConsultationModalContent textarea {
+  color: var(--ymd-text) !important;
+  background-color: #ffffff !important;
+}
+
+/* Reduce inner panel contrast on small screens and keep it clean */
+#newConsultationModalContent .space-y-4.rounded-3xl .text-xs,
+#newConsultationModalContent .space-y-4.rounded-3xl p {
+  color: var(--ymd-muted) !important;
+}
+
+/* Ensure modal content and form fields are clearly visible and use readable text color */
+#newConsultationModalContent,
+#newPharmacyOrderModalContent {
+  /* Use surface variable so dark mode is respected */
+  background-color: var(--ymd-surface) !important;
+  color: var(--ymd-text) !important;
+  border-radius: 1rem !important;
+}
+
+/* Force form controls inside central modals to use readable text and light backgrounds
+   This overrides dark-mode utility classes inside the modal to avoid black/very-dark fields */
+#newConsultationModalContent input,
+#newConsultationModalContent select,
+#newConsultationModalContent textarea,
+#newPharmacyOrderModalContent input,
+#newPharmacyOrderModalContent select,
+#newPharmacyOrderModalContent textarea {
+  color: var(--ymd-text) !important;
+  background-color: var(--ymd-surface) !important;
+  border-color: var(--ymd-border) !important;
+}
+
+.ymd-side-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ymd-side-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ymd-side-menu::-webkit-scrollbar-thumb {
+  background: rgba(3, 105, 161, .34);
+  border-radius: 999px;
+}
+
+.ymd-side-menu:not(.hidden) {
+  animation: ymdSideMenuIn .2s ease-out;
+}
+
+.ymd-side-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--ymd-border);
+}
+
+.ymd-menu-close {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--ymd-muted);
+  background: rgba(100, 116, 139, .1);
+}
+
+.ymd-menu-close:hover {
+  color: var(--ymd-danger);
+  background: rgba(185, 28, 28, .08);
+}
+
+.ymd-side-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  padding: .85rem .85rem 2.25rem;
+}
+
+.ymd-side-section {
+  padding: .45rem;
+  border: 1px solid var(--ymd-border);
+  border-radius: 16px;
+  background: rgba(248, 250, 252, .58);
+}
+
+.ymd-side-section--account {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(14, 165, 233, .14), transparent 34%),
+    rgba(248, 250, 252, .78);
+}
+
+.dark .ymd-side-section {
+  background: rgba(15, 23, 42, .32);
+}
+
+.ymd-side-section__title {
+  padding: .25rem .55rem .55rem;
+  color: var(--ymd-muted);
+  font-size: .74rem;
+  font-weight: 900;
+}
+
+.ymd-side-link {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem .6rem;
+  border-radius: 13px;
+  color: var(--ymd-text) !important;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.ymd-side-link i {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  color: var(--ymd-primary);
+  background: rgba(3, 105, 161, .1);
+}
+
+.ymd-side-link:hover,
+.ymd-side-link.is-active {
+  background: rgba(3, 105, 161, .09) !important;
+  border-color: rgba(3, 105, 161, .18);
+  color: var(--ymd-primary) !important;
+}
+
+.ymd-side-link.is-active i {
+  color: #fff;
+  background: var(--ymd-primary);
+}
+
+.ymd-side-link--success i {
+  color: #047857;
+  background: rgba(16, 185, 129, .12);
+}
+
+.ymd-side-link--success:hover,
+.ymd-side-link--success.is-active {
+  color: #047857 !important;
+  background: rgba(16, 185, 129, .1) !important;
+  border-color: rgba(16, 185, 129, .2);
+}
+
+.ymd-side-link--success.is-active i {
+  color: #fff;
+  background: #059669;
+}
+
+.ymd-side-link--warning i {
+  color: #a16207;
+  background: rgba(234, 179, 8, .16);
+}
+
+.ymd-side-link--warning:hover,
+.ymd-side-link--warning.is-active {
+  color: #854d0e !important;
+  background: rgba(234, 179, 8, .12) !important;
+  border-color: rgba(234, 179, 8, .24);
+}
+
+.ymd-side-link--warning.is-active i {
+  color: #111827;
+  background: #facc15;
+}
+
+.ymd-side-link--danger i {
+  color: var(--ymd-danger);
+  background: rgba(185, 28, 28, .1);
+}
+
+.ymd-side-link--danger:hover,
+.ymd-side-link--danger.is-active {
+  color: var(--ymd-danger) !important;
+  background: rgba(185, 28, 28, .09) !important;
+  border-color: rgba(185, 28, 28, .18);
+}
+
+.ymd-side-link--danger.is-active i {
+  color: #fff;
+  background: var(--ymd-danger);
+}
+
+.ymd-side-action {
+  text-align: right;
+}
+
+.ymd-side-badge {
+  margin-inline-start: auto;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 .35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: .72rem;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(239, 68, 68, .28);
+}
+
+body {
+  transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.ymd-menu-open {
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  html.ymd-menu-open body {
+    margin-right: 360px;
+  }
+  .ymd-menu-open .ymd-menu-overlay {
+    display: none !important;
+  }
+  .ymd-menu-open .ymd-side-menu {
+    box-shadow: -1px 0 0 var(--ymd-border) !important;
+  }
+}
+
+html.ymd-menu-open header .ymd-brand,
+html.ymd-menu-open header #mobile-menu-button {
+  display: none !important;
+}
+
+html.ymd-menu-open header .ymd-main-nav {
+  display: flex !important;
+  width: 100%;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  animation: fadeIn 0.3s ease-in forwards;
+}
+
+.ymd-side-menu {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .ymd-side-link:hover,
+.dark .ymd-side-link.is-active {
+  background: rgba(56, 189, 248, .1) !important;
+}
+
+@keyframes ymdSideMenuIn {
+  from { opacity: 0; transform: translateX(360px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hospital-card,
+.doctor-card,
+.article-card,
+.service-card,
+.ymd-card {
+  background: var(--ymd-surface) !important;
+  border: 1px solid var(--ymd-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, .06) !important;
+  color: var(--ymd-text);
+}
+
+.hospital-card:hover,
+.doctor-card:hover,
+.article-card:hover,
+.service-card:hover,
+.ymd-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(3, 105, 161, .38) !important;
+  box-shadow: var(--ymd-shadow) !important;
+}
+
+.hospital-card h3,
+.doctor-card h3,
+.article-card h3,
+.service-card h3,
+.ymd-card h3 {
+  color: var(--ymd-text) !important;
+  line-height: 1.45;
+}
+
+.hospital-card p,
+.doctor-card p,
+.article-card p,
+.service-card p,
+.ymd-card p,
+.text-gray-500,
+.text-slate-500 {
+  color: var(--ymd-muted) !important;
+}
+
+.ymd-action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: .85rem;
+}
+
+.ymd-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 38px;
+  padding: .55rem .75rem;
+  border-radius: 12px;
+  font-size: .78rem;
+  font-weight: 800;
+  border: 1px solid var(--ymd-border);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.ymd-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, .10);
+}
+
+.ymd-action-btn.primary {
+  background: var(--ymd-primary);
+  color: #fff !important;
+  border-color: var(--ymd-primary);
+}
+
+.ymd-action-btn.soft {
+  background: rgba(15, 118, 110, .09);
+  color: var(--ymd-accent) !important;
+}
+
+.ymd-action-btn.neutral {
+  background: rgba(100, 116, 139, .08);
+  color: var(--ymd-text) !important;
+}
+
+.form-input,
+input,
+select,
+textarea {
+  color: var(--ymd-text);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ymd-ring) !important;
+  outline-offset: 2px;
+}
+
+.ymd-consult-hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(45, 212, 191, .28), transparent 32%),
+    linear-gradient(135deg, #075985, #0f766e 55%, #134e4a);
+}
+
+.ymd-chat-panel {
+  height: min(68vh, 660px);
+}
+
+.ymd-message {
+  max-width: 82%;
+  border-radius: 18px 18px 18px 4px;
+  padding: .9rem 1rem;
+  border: none;
+  background: #f1f5f9;
+  color: #1e293b;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.dark .ymd-message {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.ymd-message.me {
+  border-radius: 18px 18px 4px 18px;
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
+.dark .ymd-message.me {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.ymd-message .text-gray-500,
+.ymd-message .text-slate-500 {
+  color: inherit !important;
+  opacity: 0.7;
+}
+
+@media (max-width: 1023px) {
+  .ymd-main-nav {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .ymd-main-nav a {
+    padding-inline: .44rem !important;
+    font-size: .8rem;
+  }
+
+  .ymd-menu-button span {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .ymd-action-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ymd-chat-panel {
+    height: 72vh;
+  }
+
+  .ymd-message {
+    max-width: 94%;
+  }
+
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    transform: none;
+    min-width: 0;
+  }
+}
+
+/* Fix high contrast color badges for dark mode on mobile apps */
+.dark .dark\:bg-red-900 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+.dark .dark\:bg-emerald-900 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+.dark .dark\:bg-indigo-900 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  color: #a5b4fc !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+}
+.dark .dark\:bg-blue-900 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+.dark .dark\:bg-cyan-900 {
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  color: #67e8f9 !important;
+  border: 1px solid rgba(6, 182, 212, 0.3) !important;
+}
+.dark .dark\:bg-orange-900 {
+  background-color: rgba(249, 115, 22, 0.15) !important;
+  color: #fdba74 !important;
+  border: 1px solid rgba(249, 115, 22, 0.3) !important;
+}
+.dark .dark\:bg-medical-900 {
+  background-color: rgba(56, 189, 248, 0.15) !important;
+  color: #7dd3fc !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+}
+
+/* Fallbacks for custom elements missing the exact dark:bg-* tailwind class */
+.dark .doctor-card .bg-medical-900,
+.dark .doctor-card .text-xs.font-bold {
+  background-color: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+}

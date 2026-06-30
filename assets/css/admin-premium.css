@@ -1,0 +1,177 @@
+/* Premium UI Design System Enhancements */
+.u-main {
+    animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Daylight Legibility & High Contrast Overrides */
+html:not(.dark) {
+    --text-main: #0f172a !important;
+    --text-muted: #475569 !important;
+    --bg-card: #ffffff !important;
+    --border-light: rgba(226, 232, 240, 0.8) !important;
+}
+html:not(.dark) .u-table th {
+    color: #0f172a !important;
+    background-color: #f8fafc !important;
+    font-weight: 900 !important;
+}
+html:not(.dark) .u-table td {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+html:not(.dark) .u-label {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+}
+html:not(.dark) .u-input, html:not(.dark) .u-select {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    font-weight: 700 !important;
+}
+
+/* Ensure absolute contrast and premium colors for stats cards in Daylight mode */
+html:not(.dark) .stat-card-value, 
+html:not(.dark) strong.text-slate-800,
+html:not(.dark) .u-card strong {
+    color: #0f172a !important;
+}
+html:not(.dark) .stat-card-label,
+html:not(.dark) .u-card span.text-slate-600,
+html:not(.dark) .u-card span {
+    color: #475569 !important;
+}
+
+/* Premium Card & Table Styling */
+.u-card {
+    border-radius: 20px !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 4px 20px -2px rgba(148, 163, 184, 0.08) !important;
+    transition: all 0.3s ease !important;
+}
+.dark .u-card {
+    border: 1px solid rgba(51, 65, 85, 0.5) !important;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3) !important;
+}
+.u-table {
+    border-collapse: separate !important;
+    border-spacing: 0 4px !important;
+}
+.u-table tr {
+    transition: all 0.2s ease !important;
+}
+.u-table tbody tr:hover {
+    transform: scale(1.003) translateY(-1px);
+    box-shadow: 0 4px 12px -2px rgba(148, 163, 184, 0.12) !important;
+}
+.dark .u-table tbody tr:hover {
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.4) !important;
+}
+.u-table th, .u-table td {
+    padding: 14px 18px !important;
+}
+.u-table th {
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* Glow Badges */
+.u-badge-success {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #10b981 !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+.u-badge-danger, .u-badge-error {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #ef4444 !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+.u-badge-warn, .u-badge-warning {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    color: #f59e0b !important;
+    border: 1px solid rgba(245, 158, 11, 0.2) !important;
+}
+.u-badge-info, .u-badge-medical, .u-badge-violet {
+    background-color: rgba(139, 92, 246, 0.1) !important;
+    color: #8b5cf6 !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Light Mode Overrides for Better Contrast */
+html:not(.dark) .u-badge-danger, html:not(.dark) .u-badge-error {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fca5a5 !important;
+}
+html:not(.dark) .u-badge-success {
+    background-color: #d1fae5 !important;
+    color: #047857 !important;
+    border: 1px solid #6ee7b7 !important;
+}
+html:not(.dark) .u-badge-warn, html:not(.dark) .u-badge-warning {
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
+    border: 1px solid #fcd34d !important;
+}
+html:not(.dark) .u-badge-info, html:not(.dark) .u-badge-medical, html:not(.dark) .u-badge-violet {
+    background-color: #ede9fe !important;
+    color: #6d28d9 !important;
+    border: 1px solid #c4b5fd !important;
+}
+
+/* Hover scales for icons */
+.u-btn-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+}
+.u-btn-icon:hover {
+    transform: scale(1.1) !important;
+}
+
+/* Missing Utility Shims for dynamically added PHP files */
+html:not(.dark) .text-slate-900 { color: #0f172a !important; }
+html:not(.dark) .text-slate-800 { color: #1e293b !important; }
+html:not(.dark) .text-slate-700 { color: #334155 !important; }
+html:not(.dark) .text-slate-600 { color: #475569 !important; }
+html:not(.dark) .text-slate-500 { color: #64748b !important; }
+html:not(.dark) .text-slate-400 { color: #94a3b8 !important; }
+html:not(.dark) .text-slate-300 { color: #cbd5e1 !important; }
+html:not(.dark) .text-white { color: #ffffff !important; }
+
+html:not(.dark) .hover\:text-slate-900:hover { color: #0f172a !important; }
+html:not(.dark) .hover\:text-slate-800:hover { color: #1e293b !important; }
+html:not(.dark) .hover\:text-slate-700:hover { color: #334155 !important; }
+html:not(.dark) .hover\:text-slate-600:hover { color: #475569 !important; }
+
+.dark .dark\:text-white { color: #ffffff !important; }
+.dark .dark\:text-slate-100 { color: #f1f5f9 !important; }
+.dark .dark\:text-slate-200 { color: #e2e8f0 !important; }
+.dark .dark\:text-slate-300 { color: #cbd5e1 !important; }
+.dark .dark\:text-slate-400 { color: #94a3b8 !important; }
+
+.dark .dark\:hover\:text-white:hover { color: #ffffff !important; }
+
+html:not(.dark) .bg-slate-100 { background-color: #f1f5f9 !important; }
+html:not(.dark) .bg-slate-50 { background-color: #f8fafc !important; }
+html:not(.dark) .hover\:bg-slate-200:hover { background-color: #e2e8f0 !important; }
+
+.dark .dark\:bg-slate-800 { background-color: #1e293b !important; }
+.dark .dark\:bg-slate-900 { background-color: #0f172a !important; }
+.dark .dark\:hover\:bg-slate-700:hover { background-color: #334155 !important; }
+
+/* Backup Specific Fixes */
+html:not(.dark) .u-card div.text-xl.font-black.text-slate-900 { color: #0f172a !important; }
+html:not(.dark) .tab-btn { color: #475569 !important; }
+html:not(.dark) .tab-btn:hover { color: #0f172a !important; }
+html:not(.dark) .tab-btn.border-sky-500 { color: #0284c7 !important; border-color: #0284c7 !important; }
+html:not(.dark) .text-muted { color: #64748b !important; }
+

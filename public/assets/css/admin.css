@@ -1,0 +1,221 @@
+/* ==========================================================================
+   لوحة التحكم - Admin Panel Styles
+   ========================================================================== */
+
+/* ===== Layout ===== */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.admin-sidebar {
+    background: linear-gradient(180deg, #0f766e, #134e4a);
+    color: #fff;
+    padding: 1.5rem 0;
+    position: fixed;
+    top: 0; right: 0;
+    width: 260px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 50;
+    transition: right 0.3s ease;
+}
+.admin-sidebar .logo {
+    color: #fff;
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1rem;
+}
+.admin-sidebar .logo i {
+    background: rgba(255,255,255,0.15);
+}
+.admin-sidebar .logo-text small { color: rgba(255,255,255,0.7); }
+
+.admin-menu { padding: 0 0.75rem; }
+.admin-menu .menu-title {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem 0.5rem;
+    letter-spacing: 1px;
+}
+.admin-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    color: rgba(255,255,255,0.85);
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.admin-menu a i {
+    width: 22px;
+    font-size: 1.05rem;
+    text-align: center;
+}
+.admin-menu a:hover, .admin-menu a.active {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+.admin-menu a.active { background: rgba(255,255,255,0.18); }
+
+/* ===== Main Content ===== */
+.admin-main {
+    margin-right: 260px;
+    background: #f3f4f6;
+    min-height: 100vh;
+}
+
+.admin-header {
+    background: #fff;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+.admin-header h1 { font-size: 1.4rem; font-weight: 700; color: #1f2937; }
+.admin-header-right {
+    display: flex; align-items: center; gap: 1rem;
+}
+.admin-user {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.4rem 0.85rem;
+    background: #f3f4f6;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #374151;
+}
+.admin-user i {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+    border-radius: 50%;
+    display: grid; place-items: center;
+}
+
+.admin-content {
+    padding: 1.5rem;
+}
+
+/* ===== Stat Cards ===== */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border-right: 4px solid;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.stat-card.primary { border-color: #0d9488; }
+.stat-card.info    { border-color: #0891b2; }
+.stat-card.success { border-color: #16a34a; }
+.stat-card.warning { border-color: #f59e0b; }
+.stat-card.danger  { border-color: #dc2626; }
+.stat-card .icon {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 1.6rem;
+}
+.stat-card.primary .icon { background: #ccfbf1; color: #0f766e; }
+.stat-card.info .icon    { background: #cffafe; color: #155e75; }
+.stat-card.success .icon { background: #dcfce7; color: #15803d; }
+.stat-card.warning .icon { background: #fef3c7; color: #b45309; }
+.stat-card.danger .icon  { background: #fee2e2; color: #b91c1c; }
+.stat-card .info-content .num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #1f2937;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+.stat-card .info-content .label {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* ===== Admin Card ===== */
+.admin-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+.admin-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fafafa;
+}
+.admin-card-header h2 { font-size: 1.05rem; font-weight: 700; color: #1f2937; }
+.admin-card-body { padding: 1.25rem; }
+
+/* ===== Action buttons in tables ===== */
+.action-btns { display: inline-flex; gap: 0.35rem; }
+.action-btns .btn-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-grid;
+    place-items: center;
+    color: #374151;
+    font-size: 0.85rem;
+}
+.action-btns .btn-icon:hover { background: #f3f4f6; }
+.action-btns .btn-icon.text-success { color: #16a34a; border-color: #86efac; }
+.action-btns .btn-icon.text-danger  { color: #dc2626; border-color: #fca5a5; }
+.action-btns .btn-icon.text-primary { color: #0d9488; border-color: #5eead4; }
+.action-btns .btn-icon:hover.text-success { background: #dcfce7; }
+.action-btns .btn-icon:hover.text-danger  { background: #fee2e2; }
+.action-btns .btn-icon:hover.text-primary { background: #ccfbf1; }
+
+/* ===== Mobile ===== */
+.sidebar-toggle { display: none; }
+@media (max-width: 992px) {
+    .admin-sidebar { right: -260px; }
+    .admin-sidebar.open { right: 0; }
+    .admin-main { margin-right: 0; }
+    .sidebar-toggle { display: grid; }
+}
+
+/* ===== Filter Bar ===== */
+.filter-bar {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+.filter-bar form {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; flex: 1;
+}
+.filter-bar .form-input, .filter-bar .form-select {
+    min-width: 180px;
+    flex: 0 0 auto;
+}
